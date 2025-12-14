@@ -106,7 +106,7 @@ async def get_current_user(request: Request) -> Optional[User]:
     
     session = await db.user_sessions.find_one({
         "session_token": session_token,
-        "expires_at": {"$gt": datetime.now(timezone.utc).isoformat()}
+        "expires_at": {"$gt": datetime.now(timezone.utc)}
     })
     
     if not session:
@@ -191,7 +191,7 @@ async def create_session(request: Request, response: Response):
         expires_at=datetime.now(timezone.utc).replace(day=datetime.now(timezone.utc).day + 7)
     )
     session_dict = session.model_dump()
-    session_dict["expires_at"] = session_dict["expires_at"].isoformat()
+    session_dict["expires_at"] = session_dict["expires_at"]
     session_dict["created_at"] = session_dict["created_at"].isoformat()
     await db.user_sessions.insert_one(session_dict)
     
